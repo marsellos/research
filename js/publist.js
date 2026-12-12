@@ -41,7 +41,7 @@ function pubItemHtml(p) {
     badges += ' <span class="pub-badge pub-badge-uni">Student co-authored</span>';
   }
   let links = "";
-  const order = ["doi", "paper", "abstract", "poster", "presentation"];
+  const order = ["doi", "paper", "abstract", "poster", "poster (JPG)", "presentation"];
   const keys = Object.keys(p.links).sort(
     (a, b) => order.indexOf(a) - order.indexOf(b));
   for (const k of keys) {

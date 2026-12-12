@@ -467,6 +467,89 @@
   ]
  },
  {
+  "id": "proceedings-rd2026-1",
+  "section": "proceedings",
+  "citation_html": "Colucci, D., <strong>Marsellos</strong>, A.E., 2026. <em>Testing sunspot activity and its rates of change as precursors of large earthquakes (magnitude 7.5 or greater), 1980–2026</em>. Poster presented at Hofstra University Undergraduate Research and Creativity Day, Hempstead, NY, December 10, 2026.",
+  "year": 2026,
+  "links": {
+   "abstract": "pdfs/Colucci_2026c_abstract.pdf",
+   "poster": "posters/Colucci_2026c_poster.pdf",
+   "poster (JPG)": "posters/Colucci_2026c_poster.jpg"
+  },
+  "students": "university",
+  "areas": [
+   "time-series",
+   "climate",
+   "tectonics"
+  ]
+ },
+ {
+  "id": "proceedings-rd2026-2",
+  "section": "proceedings",
+  "citation_html": "Rezki, A., Gonzalez, X., <strong>Marsellos</strong>, A.E., 2026. <em>Changing correlation between New York State and United States tornado days, 1952–2024: A rolling correlation approach using R</em>. Poster presented at Hofstra University Undergraduate Research and Creativity Day, Hempstead, NY, December 10, 2026.",
+  "year": 2026,
+  "links": {
+   "abstract": "pdfs/Rezki_2026_abstract.pdf",
+   "poster": "posters/Rezki_2026_poster.pdf",
+   "poster (JPG)": "posters/Rezki_2026_poster.jpg"
+  },
+  "students": "university",
+  "areas": [
+   "time-series",
+   "climate"
+  ]
+ },
+ {
+  "id": "proceedings-rd2026-3",
+  "section": "proceedings",
+  "citation_html": "Persaud, D., <strong>Marsellos</strong>, A.E., Bennington, J.B., 2026. <em>Mapping soil chemistry on the floor of the Stefanos crater, Nisyros volcano, Greece, with a portable X-ray fluorescence analyser</em>. Poster presented at Hofstra University Undergraduate Research and Creativity Day, Hempstead, NY, December 10, 2026.",
+  "year": 2026,
+  "links": {
+   "abstract": "pdfs/Persaud_2026b_abstract.pdf",
+   "poster": "posters/Persaud_2026b_poster.pdf",
+   "poster (JPG)": "posters/Persaud_2026b_poster.jpg"
+  },
+  "students": "university",
+  "areas": [
+   "volcano",
+   "petrology",
+   "geospatial"
+  ]
+ },
+ {
+  "id": "proceedings-rd2026-4",
+  "section": "proceedings",
+  "citation_html": "Najarro Lima, M., <strong>Marsellos</strong>, A.E., 2026. <em>Satellites launched and re-entered, and debris in Earth orbit, 1957 to November 2026, from the CelesTrak Satellite Catalog</em>. Poster presented at Hofstra University Undergraduate Research and Creativity Day, Hempstead, NY, December 10, 2026.",
+  "year": 2026,
+  "links": {
+   "abstract": "pdfs/NajarroLima_2026_abstract.pdf",
+   "poster": "posters/NajarroLima_2026_poster.pdf",
+   "poster (JPG)": "posters/NajarroLima_2026_poster.jpg"
+  },
+  "students": "university",
+  "areas": [
+   "sustainability",
+   "time-series"
+  ]
+ },
+ {
+  "id": "proceedings-rd2026-5",
+  "section": "proceedings",
+  "citation_html": "Carvan, S.C., Carvan, Z.C., <strong>Marsellos</strong>, A.E., 2026. <em>Enterococcus bacteria in New York Harbor before and after eleven storms, 2009 to 2023: Testing a COVID-19 explanation</em>. Poster presented at Hofstra University Undergraduate Research and Creativity Day, Hempstead, NY, December 10, 2026.",
+  "year": 2026,
+  "links": {
+   "abstract": "pdfs/Carvan_2026b_abstract.pdf",
+   "poster": "posters/Carvan_2026b_poster.pdf",
+   "poster (JPG)": "posters/Carvan_2026b_poster.jpg"
+  },
+  "students": "university",
+  "areas": [
+   "sustainability",
+   "water",
+   "climate"
+  ]
+ },
+ {
   "id": "proceedings-1",
   "section": "proceedings",
   "citation_html": "Runkel, M., &amp; <strong>Marsellos</strong>, A. E. (2026). GIS-based flood risk assessment of Fire Island, NY: A LiDAR-derived DEM analysis from Robert Moses to Watch Hill. Poster and paper presented at the Graduate Research Day Conference, Hofstra University, Hempstead, NY (May 6th &amp; May 8th).",
