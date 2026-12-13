@@ -41,7 +41,7 @@ function pubItemHtml(p) {
     badges += ' <span class="pub-badge pub-badge-uni">Student co-authored</span>';
   }
   let links = "";
-  const order = ["doi", "paper", "abstract", "poster", "poster (JPG)", "presentation"];
+  const order = ["doi", "paper", "abstract", "poster", "presentation"];
   const keys = Object.keys(p.links).sort(
     (a, b) => order.indexOf(a) - order.indexOf(b));
   for (const k of keys) {
@@ -52,11 +52,7 @@ function pubItemHtml(p) {
     links += `<a href="${p.links[k]}"${ext}>${label}</a>`;
   }
   if (links) links = `<div class="pub-links">${links}</div>`;
-  // Optional poster preview; clicking it opens the full-size image.
-  const thumb = p.thumb
-    ? `<a href="${p.links["poster (JPG)"]}" target="_blank"><img src="${p.thumb}" alt="Poster preview" loading="lazy" style="width:230px;max-width:100%;border:1px solid #ccc;margin-top:0.5rem;display:block"></a>`
-    : "";
-  return `<div class="pub-item">${p.citation_html}${badges}${thumb}${links}</div>`;
+  return `<div class="pub-item">${p.citation_html}${badges}${links}</div>`;
 }
 
 // Render a list grouped by year (descending) into the element with id elId.
@@ -82,3 +78,52 @@ function renderPubList(elId, pubs, opts) {
   }
   el.innerHTML = html;
 }
+
+// Hover preview: pointing at any "poster" link shows that poster over the
+// whole screen; moving the mouse off the link closes it. A click still opens
+// the PDF. Images come from data/poster_wall.json (the Poster Wall's files).
+// Devices without a mouse (phones, tablets) keep the plain link.
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
+  let images = {}, box = null;
+  fetch("data/poster_wall.json").then(r => r.json()).then(d => { images = d; });
+
+  function hide() {
+    if (box) box.style.display = "none";
+  }
+  function show(src) {
+    if (!box) {
+      box = document.createElement("div");
+      // pointer-events:none keeps the mouse on the link underneath, so the
+      // preview does not flicker and leaving the link is enough to close it.
+      box.style.cssText = "position:fixed;inset:0;z-index:5000;pointer-events:none;" +
+        "background:rgba(10,20,40,0.92);align-items:center;justify-content:center";
+      box.innerHTML = '<img alt="Poster preview" style="max-width:96vw;max-height:96vh">';
+      document.body.appendChild(box);
+    }
+    box.firstChild.src = src;
+    box.style.display = "flex";
+  }
+  function posterImage(el) {
+    const a = el.closest && el.closest("a[href]");
+    // Match on the path, because Quarto rewrites some hrefs to full addresses.
+    const path = a ? decodeURIComponent(a.pathname || "") : "";
+    const key = a && Object.keys(images).find(k => path.endsWith("/" + decodeURIComponent(k)));
+    const item = key && images[key];
+    return item && a.textContent.trim().toLowerCase().startsWith("poster") &&
+      !a.textContent.includes("JPG") ? { a: a, src: item.full } : null;
+  }
+  document.addEventListener("mouseover", e => {
+    const hit = posterImage(e.target);
+    if (hit) show(hit.src);
+  });
+  document.addEventListener("mouseout", e => {
+    const hit = posterImage(e.target);
+    if (hit && !hit.a.contains(e.relatedTarget)) hide();
+  });
+  // Safety exits: Escape, scrolling, or clicking the link.
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+  document.addEventListener("click", hide);
+  window.addEventListener("scroll", hide, { passive: true });
+  window.addEventListener("blur", hide);
+})();
