@@ -52,7 +52,11 @@ function pubItemHtml(p) {
     links += `<a href="${p.links[k]}"${ext}>${label}</a>`;
   }
   if (links) links = `<div class="pub-links">${links}</div>`;
-  return `<div class="pub-item">${p.citation_html}${badges}${links}</div>`;
+  // Optional poster preview; clicking it opens the full-size image.
+  const thumb = p.thumb
+    ? `<a href="${p.links["poster (JPG)"]}" target="_blank"><img src="${p.thumb}" alt="Poster preview" loading="lazy" style="width:230px;max-width:100%;border:1px solid #ccc;margin-top:0.5rem;display:block"></a>`
+    : "";
+  return `<div class="pub-item">${p.citation_html}${badges}${thumb}${links}</div>`;
 }
 
 // Render a list grouped by year (descending) into the element with id elId.
@@ -64,7 +68,10 @@ function renderPubList(elId, pubs, opts) {
     el.innerHTML = '<p class="text-muted">No publications match the current filters.</p>';
     return;
   }
-  pubs = [...pubs].sort((a, b) => (b.year || 0) - (a.year || 0));
+  // Newest year first; within a year, records that carry an exact "date"
+  // (YYYY-MM-DD) come first, latest first.
+  pubs = [...pubs].sort((a, b) => (b.year || 0) - (a.year || 0) ||
+    (b.date || "").localeCompare(a.date || ""));
   let html = "", lastYear = null;
   for (const p of pubs) {
     if (!opts.noYearHeadings && p.year !== lastYear) {

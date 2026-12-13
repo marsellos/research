@@ -481,7 +481,9 @@
    "time-series",
    "climate",
    "tectonics"
-  ]
+  ],
+  "date": "2026-12-10",
+  "thumb": "assets/wall/thumb/Colucci_2026c_poster.webp"
  },
  {
   "id": "proceedings-rd2026-2",
@@ -497,7 +499,9 @@
   "areas": [
    "time-series",
    "climate"
-  ]
+  ],
+  "date": "2026-12-10",
+  "thumb": "assets/wall/thumb/Rezki_2026_poster.webp"
  },
  {
   "id": "proceedings-rd2026-3",
@@ -514,7 +518,9 @@
    "volcano",
    "petrology",
    "geospatial"
-  ]
+  ],
+  "date": "2026-12-10",
+  "thumb": "assets/wall/thumb/Persaud_2026b_poster.webp"
  },
  {
   "id": "proceedings-rd2026-4",
@@ -530,7 +536,9 @@
   "areas": [
    "sustainability",
    "time-series"
-  ]
+  ],
+  "date": "2026-12-10",
+  "thumb": "assets/wall/thumb/NajarroLima_2026_poster.webp"
  },
  {
   "id": "proceedings-rd2026-5",
@@ -547,7 +555,9 @@
    "sustainability",
    "water",
    "climate"
-  ]
+  ],
+  "date": "2026-12-10",
+  "thumb": "assets/wall/thumb/Carvan_2026b_poster.webp"
  },
  {
   "id": "proceedings-1",
